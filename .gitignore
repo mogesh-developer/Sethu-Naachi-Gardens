@@ -1,0 +1,82 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+node_modules/
+.pnp
+.pnp.*
+dist/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.eslintcache
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# 🔒 SECURITY: Ignore sensitive scripts and guides
+change-admin-password.js
+setup-admin-account.js
+test-gemini.js
+INTERNAL_CREDENTIALS_GUIDE.md
+fix-admin-access.sql
+promote-admin.sql
+reset-and-fix-db.sql
+secure-admin-access.sql
+setup-admin-policies.sql
+setup-announcements.sql
+setup-banners.sql
+setup-cart-rls.sql
+setup-orders.sql
+setup-store-settings.sql
+setup-users.sql
+update-banners-schema.sql
+update-store-settings-schema.sql
+update-users-profile.sql
+verify-admin-status.js
+check-admin-users.js
+check-flowers-schema.js
+check-products-schema.js
+check-public-announcements.js
+check_db_structure.js
+debug-rpc.js
+fix-admin-user.js
+insert-products.js
+inspect-db.js
+list-users.js
+test-cart-structure.js
+test-flowers.js
+test-rls.js
+test-supabase.js

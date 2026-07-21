@@ -1,0 +1,6 @@
+*.js
+app/admin_panel/
+node_modules/
+.next/
+out/
+build/

@@ -1,0 +1,314 @@
+/* --- Container Architecture (Default / Medium) --- */
+.banner-container {
+  padding: 3.5rem;
+  border-radius: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto 24px auto; /* Centered */
+  box-shadow: 
+    0 1px 2px rgba(0,0,0,0.05),
+    0 20px 50px -10px rgba(0,0,0,0.1),
+    inset 0 0 0 1px rgba(255,255,255,0.15);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  width: 100%;
+  max-width: 1200px; /* Default max-width for "medium" */
+}
+
+.banner-container:hover {
+  transform: scale(1.005);
+}
+
+/* --- SIZE VARIANTS --- */
+
+/* 1. SMALL SIZE */
+.banner-container.small {
+  max-width: 800px;
+  padding: 2rem 2.5rem;
+  min-height: 250px;
+  gap: 2rem;
+}
+.banner-container.small .banner-title {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+.banner-container.small .banner-desc {
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+.banner-container.small .banner-image-wrapper {
+  width: 220px;
+  height: 220px;
+}
+.banner-container.small .premium-btn {
+  padding: 12px 24px;
+  font-size: 0.85rem;
+}
+
+/* 2. MEDIUM SIZE (Default fallback) */
+.banner-container.medium {
+  max-width: 1100px;
+}
+
+/* 3. LARGE SIZE */
+.banner-container.large {
+  max-width: 1400px;
+  padding: 5rem;
+  min-height: 500px;
+}
+.banner-container.large .banner-title {
+  font-size: 4rem;
+  line-height: 1.1;
+}
+.banner-container.large .banner-desc {
+  font-size: 1.25rem;
+  max-width: 800px;
+}
+.banner-container.large .banner-image-wrapper {
+  width: 450px;
+  height: 450px;
+}
+
+/* 4. FULL WIDTH */
+.banner-container.full {
+  max-width: 100%;
+  border-radius: 0; /* Often full width looks better without corners, optional */
+  margin-left: calc(-50vw + 50%); /* Break out of parent container if parent is centered */
+  margin-right: calc(-50vw + 50%);
+  width: 100vw;
+  padding: 4rem 10%; /* More horizontal padding to keep content readable */
+}
+
+/* --- Floating Banner (Notification Style) --- */
+.floating-banner {
+  position: fixed !important;
+  bottom: 24px !important;
+  right: 24px !important;
+  z-index: 9999 !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  padding: 2rem !important;
+  gap: 1.5rem !important;
+  border-radius: 24px !important;
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 400px !important;
+  box-shadow: 
+    0 20px 60px -10px rgba(0,0,0,0.3),
+    0 0 0 1px rgba(255,255,255,0.2) !important;
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.floating-banner .banner-image-wrapper { display: none !important; }
+.floating-banner .banner-title { font-size: 1.5rem !important; margin-bottom: 0.5rem; }
+.floating-banner .banner-desc { font-size: 0.95rem !important; margin-bottom: 1.5rem; opacity: 0.85; }
+.floating-banner .premium-btn { width: 100%; justify-content: space-between; }
+
+/* --- Typography & Elements --- */
+.banner-content {
+  flex: 1;
+  z-index: 2;
+  max-width: 650px;
+}
+
+.emoji-container {
+  font-size: 2rem;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+}
+
+.modern-badge {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(4px);
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border: 1px solid rgba(255,255,255,0.25);
+}
+
+.banner-title {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 3.25rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  margin-bottom: 1.25rem;
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 80%, rgba(0,0,0,0.7));
+}
+
+.banner-desc {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  font-weight: 400;
+  opacity: 0.9;
+  margin-bottom: 2.75rem;
+  max-width: 90%;
+}
+
+/* --- THE PREMIUM BUTTON --- */
+.premium-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 36px;
+  background: var(--btn-color);
+  color: white;
+  border-radius: 100px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.premium-btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.premium-btn:hover {
+  transform: translateY(-2px);
+  padding-right: 48px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.3);
+  filter: brightness(1.05);
+}
+.premium-btn:hover::before { left: 100%; }
+
+.btn-text { position: relative; z-index: 1; }
+.btn-icon {
+  position: absolute;
+  right: 36px;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex; align-items: center; font-size: 0.85rem;
+}
+.premium-btn:hover .btn-icon { opacity: 1; transform: translateX(12px); right: 32px; }
+
+/* --- Image Styling --- */
+.banner-image-wrapper {
+  width: 340px; height: 340px; position: relative; z-index: 1; flex-shrink: 0;
+}
+.banner-image-wrapper img {
+  width: 100%; height: 100%; object-fit: cover; border-radius: 28px;
+  transform: perspective(1000px) rotateY(-8deg) rotateX(4deg);
+  box-shadow: 20px 20px 60px rgba(0,0,0,0.2);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.banner-container:hover .banner-image-wrapper img {
+  transform: perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1.02);
+}
+
+/* --- Close Button --- */
+.close-btn {
+  position: absolute;
+  top: 16px; 
+  right: 16px;
+  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: inherit;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  opacity: 1;
+  z-index: 50;
+  backdrop-filter: blur(4px);
+}
+.close-btn:hover { background: rgba(0,0,0,0.3); transform: scale(1.1); }
+
+/* --- Animations --- */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(100px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- TABLET (1024px) --- */
+@media (max-width: 1024px) {
+  .banner-title { font-size: 2.5rem; }
+  .banner-container { gap: 2rem; padding: 2.5rem; width: 95%; }
+  .banner-image-wrapper { width: 260px; height: 260px; }
+  
+  /* Full width reset on tablet to prevent overflow issues */
+  .banner-container.full {
+     width: 100%;
+     margin-left: 0;
+     margin-right: 0;
+     border-radius: 24px;
+  }
+}
+
+/* --- MOBILE (768px and below) --- */
+@media (max-width: 768px) {
+  /* General Container Override for ALL sizes on mobile */
+  .banner-container, 
+  .banner-container.small, 
+  .banner-container.large, 
+  .banner-container.full {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding: 1.75rem;
+    gap: 1.5rem;
+    border-radius: 24px;
+    margin: 0 auto 1.5rem auto;
+    width: 92%; /* Consistent width on mobile */
+    max-width: none;
+    min-height: auto;
+  }
+
+  /* Reset negative margins for Full width on mobile */
+  .banner-container.full {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .banner-content { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    width: 100%;
+  }
+
+  .banner-title { font-size: 1.75rem !important; margin-bottom: 0.75rem; }
+  .banner-desc { font-size: 1rem !important; margin-bottom: 1.5rem; }
+
+  .banner-image-wrapper { 
+    width: 100% !important; 
+    height: 200px !important; 
+    margin-bottom: 0.5rem; 
+  }
+  .banner-image-wrapper img { transform: none; box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+
+  .premium-btn { 
+    width: 100%; 
+    justify-content: center; 
+    padding-right: 36px;
+  }
+  
+  .floating-banner {
+    left: 16px !important;
+    right: 16px !important;
+    bottom: 24px !important;
+    width: calc(100% - 32px) !important;
+    margin: 0 !important;
+    padding: 1.5rem !important;
+  }
+}

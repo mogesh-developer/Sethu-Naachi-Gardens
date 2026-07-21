@@ -1,0 +1,178 @@
+/* --- Wrapper Positioning --- */
+.announcement-wrapper {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 420px;
+  pointer-events: none;
+}
+
+/* --- Debug Button --- */
+.debug-btn {
+  pointer-events: auto;
+  align-self: flex-end;
+  font-size: 10px;
+  font-family: monospace;
+  background-color: rgba(0,0,0,0.8);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 999px;
+  opacity: 0;
+  transition: opacity 0.2s;
+  border: none;
+  cursor: pointer;
+  margin-bottom: -10px;
+  position: relative;
+  z-index: 10;
+}
+.announcement-wrapper:hover .debug-btn {
+  opacity: 1;
+}
+
+/* --- Individual Item Animation Container --- */
+.announcement-item {
+  pointer-events: auto;
+  position: relative;
+  transform: translateY(20px); /* Start pos for animation */
+}
+
+/* --- Premium Glass Card --- */
+.glass-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.85); /* Light mode glass */
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.05), 
+    0 12px 24px -6px rgba(0, 0, 0, 0.08),
+    inset 0 0 0 1px rgba(255,255,255,0.4);
+  padding: 16px;
+  border-radius: 24px;
+  display: flex;
+  gap: 16px;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  overflow: hidden;
+}
+
+.glass-card:hover {
+  transform: scale(1.02) translateY(-2px);
+  box-shadow: 
+    0 20px 30px -5px rgba(0, 0, 0, 0.12), 
+    0 8px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* --- Icon Boxes with Gradients --- */
+.icon-box {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 20px;
+  box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.2);
+}
+
+.gradient-offer {
+  background: linear-gradient(135deg, #f43f5e 0%, #f97316 100%);
+}
+.gradient-stock {
+  background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+}
+.gradient-info {
+  background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+}
+
+.icon-svg {
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+  display: flex;
+}
+
+/* --- Text Content --- */
+.content {
+  flex: 1;
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.title {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight: 700;
+  color: #111827;
+  font-size: 15px;
+  line-height: 1.25;
+  margin: 0 0 4px 0;
+}
+
+.message {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #4b5563;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 500;
+  margin: 0;
+  opacity: 0.9;
+}
+
+/* --- Close Button --- */
+.close-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  color: #9ca3af;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.close-btn:hover {
+  color: #1f2937;
+  background-color: rgba(0,0,0,0.06);
+  transform: rotate(90deg);
+}
+
+/* --- Decorative Shimmer --- */
+.shimmer-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.9), transparent);
+  opacity: 0.6;
+}
+
+/* --- Keyframes --- */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(40px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* --- Responsive Mobile --- */
+@media (max-width: 640px) {
+  .announcement-wrapper {
+    bottom: 100px;
+    right: 0;
+    padding: 16px;
+    max-width: 100%;
+  }
+  
+  .glass-card {
+    background: rgba(255, 255, 255, 0.95);
+  }
+}
