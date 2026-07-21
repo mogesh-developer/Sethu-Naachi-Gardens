@@ -1,271 +1,61 @@
-# 🌱 Sethunaachi Nursery Garden
+# 🌱 Sethu Naachi Gardens
 
-<div align="center">
+A modern, responsive web platform for **Sethu Naachi Nursery Garden**. The project is organized into a **React frontend**, a **Flask backend API**, and **Supabase** integration for data storage and user features.
 
-**A modern, SEO-optimized e-commerce platform for Sethunaachi Nursery Garden**  
-Serving **Sivagangai, Thiruppathur, Madyari, Melur, and Eriyur**.
+## Overview
 
-</div>
+This repository contains the codebase for a nursery and garden e-commerce experience focused on product browsing, wishlist tracking, and order management.
 
----
-
-## ✨ Highlights
-
-- 🔎 **SEO-first** setup for local search visibility
-- 📱 **Mobile-responsive** design for every device
-- 🛒 **E-commerce ready** shopping and product browsing
-- 🌍 **Location-focused** content for nearby service areas
-- ⚡ **Fast and modern** Next.js architecture
-- 🔐 **Secure authentication** and profile support
-
----
-
-## 🎯 SEO Focus
-
-This website is optimized for Google search with emphasis on:
-
-- **Sethunaachi nursery / garden** keywords
-- **Local SEO** for Sivagangai, Thiruppathur, Madyari, Melur, and Eriyur
-- **Product keywords** such as wholesale plants, rose plants, flower plants, indoor/outdoor plants, and herbal plants
-- **Mobile-friendly** performance for better rankings
-
-### ✅ SEO Features Included
-
-- Complete meta tags with local keywords
-- Structured data (JSON-LD) for Google Business
-- Auto-generated `sitemap.xml` and `robots.txt`
-- Social media optimization (Open Graph + Twitter cards)
-- Fast loading and responsive layout
-
-### 📚 SEO Documentation
-
-- [SEO_SUMMARY.md](SEO_SUMMARY.md) — quick overview
-- [SEO_CHECKLIST.md](SEO_CHECKLIST.md) — complete action checklist
-- [SEO_GUIDE.md](SEO_GUIDE.md) — detailed SEO guide
-- [GOOGLE_BUSINESS_SETUP.md](GOOGLE_BUSINESS_SETUP.md) — Google Business Profile setup
-- [KEYWORDS_REFERENCE.md](KEYWORDS_REFERENCE.md) — local keyword reference
-
----
-
-## 🚀 Quick Start
-
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
-
-### Prerequisites
-
-- Node.js 18+
-- npm or yarn
-
-### Installation
-
-```bash
-npm install
-npm run dev
-```
-
-Then open [http://localhost:3000](http://localhost:3000) in your browser.
-
----
-
-## ⚙️ Setup Required
-
-### 1) Update your domain URL
-
-Replace `https://yourwebsite.com` in:
-
-- `app/metadata.ts`
-- `app/sitemap.ts`
-- `app/robots.ts`
-- `app/layout.tsx`
-- `app/page.tsx`
-
-### 2) Add business details
-
-Update `app/page.tsx` with:
-
-- Phone number
-- Street address
-- Postal code
-- GPS coordinates (latitude/longitude)
-- Social media links
-
-### 3) Configure Supabase
-
-Update `lib/supabase.ts` with:
-
-- Project URL
-- Anon key
-
----
-
-## 📱 Features
-
-### For Customers
-
-- 🛒 Shopping cart functionality
-- 🔍 Product search
-- 📦 Multiple categories: Flowers, Indoor, Outdoor, Herbal, Decor
-- 📱 Mobile-friendly experience
-- 🔐 User authentication
-- 📋 Order history
-- 👤 Profile management
-
-### For Business
-
-- 📊 Local SEO optimization
-- 🗺️ Google Maps integration ready
-- 📈 Analytics ready
-- 🌐 Social media integration
-- 💼 Wholesale pricing support
-
----
-
-## 🗂️ Project Structure
+## Repository Structure
 
 ```text
-app/
-├── cart/              # Shopping cart page
-├── categories/        # Product categories
-├── checkout/          # Checkout process
-├── components/        # Reusable components
-├── dashboard/         # User dashboard
-├── login/             # Authentication
-├── profile/           # User profile
-├── layout.tsx         # Main layout (SEO meta tags)
-├── page.tsx          # Homepage (structured data)
-├── metadata.ts       # SEO metadata configuration
-├── sitemap.ts        # Auto-generated sitemap
-└── robots.ts         # Robots.txt configuration
-
-lib/
-├── auth.ts           # Authentication logic
-├── supabase.ts       # Supabase client
-└── seoContent.ts     # SEO content templates
-
-public/
-└── manifest.json     # PWA manifest
+.github/
+backend/
+frontend/
+README.md
+.gitignore
 ```
 
----
+## Main Components
 
-## 🎨 Tech Stack
+### Frontend
+The `frontend/` directory contains the customer-facing application built with modern UI patterns and responsive layouts.
 
-| Area | Technology |
-|------|------------|
-| Framework | Next.js 14 (App Router) |
-| Language | TypeScript |
-| Styling | CSS Modules + Custom CSS |
-| Database | Supabase (PostgreSQL) |
-| Authentication | Supabase Auth |
-| Icons | React Icons (Font Awesome 6) |
-| Animations | AOS (Animate On Scroll) |
-| Fonts | Manrope, Playfair Display (Google Fonts) |
+### Backend
+The `backend/` directory contains the server-side API built with Flask to support application logic and data operations.
 
----
+### GitHub Configuration
+The `.github/` directory contains repository-level GitHub configuration and workflow files.
 
-## 🔧 Development
+## Features
 
-### Run development server
+- Responsive product browsing experience
+- Nursery catalog and category navigation
+- Wishlist and order-related support
+- REST API backend integration
+- Supabase database integration
 
-```bash
-npm run dev
-```
+## Technology Stack
 
-### Build for production
+- **Frontend:** React
+- **Backend:** Flask
+- **Database:** Supabase
+- **Styling:** CSS
 
-```bash
-npm run build
-```
+## Getting Started
 
-### Start production server
+Because setup details depend on the exact contents of the frontend and backend apps, check the specific README or configuration files inside each folder.
 
-```bash
-npm start
-```
+## Development Notes
 
-### Lint code
+- Keep environment variables out of version control.
+- Configure Supabase credentials before running the app.
+- Review the frontend and backend folders for app-specific scripts and requirements.
 
-```bash
-npm run lint
-```
+## Contributing
 
----
+Contributions are welcome. Please open an issue or pull request with clear details about the change.
 
-## 📈 SEO Setup After Deployment
+## License
 
-### Immediate actions
-
-1. Update domain URL in all files
-2. Add business contact information
-3. Set up Google Search Console
-4. Create Google Business Profile
-5. Submit sitemap to Google
-
-### Within the first month
-
-- List the business on local directories
-- Get the first 10 customer reviews
-- Create Facebook and Instagram pages
-- Set up Google Analytics
-- Start content marketing (blog)
-
-See [SEO_CHECKLIST.md](SEO_CHECKLIST.md) for the complete guide.
-
----
-
-## 🌍 Target Locations
-
-Primary service areas:
-
-- **Sivagangai** — Main location
-- **Thiruppathur**
-- **Madyari**
-- **Melur**
-- **Eriyur**
-
----
-
-## 📦 Product Categories
-
-- 🌹 **Flower Plants** — Roses, seasonal flowers
-- 🏠 **Indoor Plants** — House plants, office plants
-- 🌳 **Outdoor Plants** — Garden plants, landscaping
-- 🌿 **Herbal Plants** — Medicinal, ayurvedic plants
-- 🎋 **Decorative Plants** — Ornamental plants
-
----
-
-## 🤝 Contributing
-
-Contributions, issues, and feature requests are welcome.
-
----
-
-## 📄 License
-
-This project is private and proprietary.
-
----
-
-## 📞 Support
-
-For business inquiries:
-
-- 📧 Email: your-email@example.com
-- 📱 Phone: +91-XXXXXXXXXX
-- 🌐 Website: https://yourwebsite.com
-
----
-
-## 🎯 Next Steps
-
-1. Read [SEO_SUMMARY.md](SEO_SUMMARY.md) for an overview
-2. Complete [SEO_CHECKLIST.md](SEO_CHECKLIST.md) action items
-3. Set up Google Business using [GOOGLE_BUSINESS_SETUP.md](GOOGLE_BUSINESS_SETUP.md)
-4. Start marketing and content creation
-
-<div align="center">
-
-**Built with ❤️ for Sethunaachi Nursery Garden**
-
-</div>
+This project is maintained for Sethu Naachi Gardens.
