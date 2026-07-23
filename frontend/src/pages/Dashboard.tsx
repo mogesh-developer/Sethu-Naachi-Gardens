@@ -33,7 +33,7 @@ export default function DashboardPage() {
   const navigate = useNavigate();
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
-  const [orders] = useState<Order[]>([]);
+  const [orders, setOrders] = useState<Order[]>([]);
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
 
   useEffect(() => {
@@ -56,14 +56,20 @@ export default function DashboardPage() {
         .eq('id', session.user.id)
         .single();
 
+      const adminEmail = import.meta.env.VITE_ADMIN_EMAIL || '';
+      const isSystemAdmin = adminEmail && session.user.email?.toLowerCase() === adminEmail.toLowerCase();
+
       if (userData) {
-        setUser(userData);
+        setUser({
+          ...userData,
+          is_admin: userData.is_admin || isSystemAdmin
+        });
       } else {
         setUser({
           id: session.user.id,
           email: session.user.email || '',
           full_name: session.user.user_metadata?.full_name || '',
-          is_admin: false
+          is_admin: isSystemAdmin
         });
       }
 
@@ -74,6 +80,20 @@ export default function DashboardPage() {
       
       if (cartData) {
         setCartItems(cartData);
+      }
+
+      const { data: ordersData } = await supabase
+        .from('orders')
+        .select('*')
+        .eq('user_id', session.user.id);
+      
+      if (ordersData) {
+        setOrders(ordersData.map((order: any) => ({
+          id: order.id,
+          date: order.created_at ? new Date(order.created_at).toISOString().split('T')[0] : order.date || '',
+          total: order.total_amount || order.total || 0,
+          status: order.status || 'Pending'
+        })));
       }
     } catch (error) {
       console.error('Error:', error);

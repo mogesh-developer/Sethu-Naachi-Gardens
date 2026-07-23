@@ -6,8 +6,8 @@ const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY || 'placeholder-anon-
 
 // Hardcoded admin credentials for development
 const HARDCODED_ADMIN = {
-  email: 'mogeshwaran09@gmail.com',
-  password: 'admin123',
+  email: import.meta.env.VITE_ADMIN_EMAIL || '',
+  password: import.meta.env.VITE_ADMIN_PASSWORD || '',
   full_name: 'Admin User',
   id: 'admin-user-id',
   is_admin: true

@@ -90,7 +90,9 @@ export default function LoginPage() {
         .eq('id', data.user.id)
         .single();
 
-      if (userData?.is_admin) {
+      const adminEmail = import.meta.env.VITE_ADMIN_EMAIL || '';
+      if (userData?.is_admin || (adminEmail && email.toLowerCase() === adminEmail.toLowerCase())) {
+        localStorage.setItem('admin-session', 'active');
         navigate('/admin');
       } else {
         navigate('/');

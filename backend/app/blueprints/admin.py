@@ -7,7 +7,7 @@ admin_bp = Blueprint("admin", __name__)
 @admin_bp.route("/notify", methods=["POST"])
 def notify_admin():
     api_key = os.environ.get("RESEND_API_KEY")
-    admin_email = os.environ.get("ADMIN_EMAIL", "mogeshwaran09@gmail.com")
+    admin_email = os.environ.get("ADMIN_EMAIL") or os.environ.get("VITE_ADMIN_EMAIL") or os.environ.get("NEXT_PUBLIC_ADMIN_EMAIL") or ""
     
     if not api_key or api_key == "re_placeholder_key":
         return jsonify({"success": True, "mocked": True})

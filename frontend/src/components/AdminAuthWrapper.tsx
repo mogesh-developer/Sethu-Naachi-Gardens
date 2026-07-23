@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { supabase } from '@/lib/supabase';
 
 export default function AdminAuthWrapper({ children }: { children: React.ReactNode }) {
   const [isAuthorized, setIsAuthorized] = useState(false);
@@ -8,10 +9,13 @@ export default function AdminAuthWrapper({ children }: { children: React.ReactNo
   const location = useLocation();
 
   useEffect(() => {
-    const checkAdminAuth = () => {
+    const checkAdminAuth = async () => {
       const adminSession = localStorage.getItem('admin-session');
+      const { data: { session } } = await supabase.auth.getSession();
+      const adminEmail = import.meta.env.VITE_ADMIN_EMAIL || '';
+      const isSystemAdmin = session && adminEmail && session.user?.email?.toLowerCase() === adminEmail.toLowerCase();
 
-      if (adminSession === 'active') {
+      if (adminSession === 'active' || isSystemAdmin) {
         setIsAuthorized(true);
       } else {
         if (location.pathname !== '/login') {

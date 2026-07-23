@@ -7,15 +7,15 @@
 export const ADMIN_CONFIG = {
   // Internal admin credentials
   credentials: {
-    email: 'mogeshwaran09@gmail.com',
-    password: 'admin123',
+    email: import.meta.env.VITE_ADMIN_EMAIL || '',
+    password: import.meta.env.VITE_ADMIN_PASSWORD || '',
     full_name: 'Admin User',
   },
 
   // Admin user details
   user: {
     id: 'admin-user-id',
-    email: 'mogeshwaran09@gmail.com',
+    email: import.meta.env.VITE_ADMIN_EMAIL || '',
     full_name: 'Admin User',
     is_admin: true,
     created_at: '2024-01-01',
